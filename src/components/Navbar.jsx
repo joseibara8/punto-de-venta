@@ -72,11 +72,9 @@ const [cajero, setCajero] = useState(cajero_actual);
               value={cajero_actual}
               onChange={(event) => setCajero(event.target.value)}
             >
-          {cajeros.map((cajero) => (
-            <option key={cajero.id} value={cajero.nombre}>
-              {cajero.nombre}
+            <option  value={cajero_actual}>
+              {cajero_actual}
             </option>
-          ))}
             </select>
             <i
               className={`fi fi-rr-angle-small-down ${estilos.flechaCajero}`}
