@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import estilos from "./navbar.module.css";
+import { useSession } from "@/context/SessionContext";
 
 export default function Navbar() {
   const [tema, setTema] = useState("light");
-  const [cajero, setCajero] = useState("ana");
+  const [cajeros, setCajeros] = useState([]);
+  const { nombre: cajero_actual } = useSession();
+  const [cargando,setcargando] = useState(false);
+  const [error,setError] = useState("");
+const [cajero, setCajero] = useState(cajero_actual);
 
   function cambiarTema() {
     const siguienteTema = tema === "light" ? "dark" : "light";
@@ -13,6 +18,36 @@ export default function Navbar() {
     setTema(siguienteTema);
   }
 
+  async function cargarUsuarios() {
+     setcargando(true);
+     setError("");
+ 
+     try {
+       const respuesta = await fetch("/api/auth/usuario");
+ 
+       
+       const datos = await respuesta.json();
+       console.log(datos);
+       
+ 
+       
+       if (!respuesta.ok) {
+         throw new Error(datos.error ?? "No se pudieron cargar los cajeros");
+       }
+ 
+       setCajeros(datos);
+     } catch (error) {
+       setError(error.message);
+       
+     } finally {
+       setcargando(false);
+     }
+   }
+ 
+   useEffect(() => {
+     cargarUsuarios();
+   }, []);
+ 
   const etiquetaTema =
     tema === "light" ? "Cambiar a tema oscuro" : "Cambiar a tema claro";
 
@@ -34,12 +69,12 @@ export default function Navbar() {
             <span>Cajero:</span>
             <select
               aria-label="Cambiar cajero"
-              value={cajero}
+              value={cajero_actual}
               onChange={(event) => setCajero(event.target.value)}
             >
-              <option value="ana">Ana López</option>
-              <option value="carlos">Carlos García</option>
-              <option value="maria">María Pérez</option>
+            <option  value={cajero_actual}>
+              {cajero_actual}
+            </option>
             </select>
             <i
               className={`fi fi-rr-angle-small-down ${estilos.flechaCajero}`}
