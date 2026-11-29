@@ -6,7 +6,7 @@ const globalForPg = globalThis;
 export const pool =
     globalForPg.pgPool ??
     new Pool({
-        connectionString: process.env.DATABASE_URL,
+        connectionString: process.env.DATABASE_URL_PRODUCCION,
     });
 
 if (process.env.NODE_ENV !== "production") {
