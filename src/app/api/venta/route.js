@@ -17,6 +17,7 @@ export async function POST(request) {
     cliente = await pool.connect();
     await cliente.query("BEGIN");
 
+     
     const productos = [];
     let total = 0;
     let ganancias = 0;

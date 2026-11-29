@@ -1,0 +1,6 @@
+BEGIN;
+LOCK TABLE caja IN SHARE ROW EXCLUSIVE MODE;
+INSERT INTO caja (id, ganancias, total, numero_venta)
+SELECT 1, 0, 0, 0
+WHERE NOT EXISTS (SELECT 1 FROM caja);
+COMMIT;

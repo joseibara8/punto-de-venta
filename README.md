@@ -2,6 +2,36 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+### Neon en producción
+
+La rama Git `produccion` está vinculada mediante `.neon` al proyecto
+`orange-dust-79529996`, rama Neon `production`. `neon.ts` declara la configuración
+de infraestructura; `neon deploy` la aplica y descarga las variables en `.env`
+(o `.env.local` si no existe `.env`). Los archivos de entorno están ignorados por Git.
+
+Los handlers de Next.js usan `pg` desde `src/libs/db.js`, con `DATABASE_URL`
+pooled, TLS verificado y un pool reutilizable. `DATABASE_URL_UNPOOLED` se reserva
+para administración. `SESSION_PASSWORD` debe conservarse como secreto de al menos
+32 caracteres para las sesiones existentes de iron-session.
+
+La base vinculada ya contiene el esquema. `scripts/initialize-caja.sql` inicializa
+una caja en cero únicamente si la tabla está vacía; se ejecutó durante la integración.
+
+Para verificar la integración:
+
+```bash
+npm run build
+npm run start -- --port 3100
+# En otra terminal:
+node scripts/smoke-neon.mjs
+```
+
+La prueba comprueba páginas, registro, sesión, productos, venta, totales de caja y
+rollback por stock insuficiente contra la base real. Crea datos temporales y los
+elimina al terminar, revirtiendo su importe en caja. Ejecutarla sin ventas
+concurrentes para comparar los totales. Se puede cambiar el servidor mediante
+`SMOKE_BASE_URL`.
+
 First, run the development server:
 
 ```bash

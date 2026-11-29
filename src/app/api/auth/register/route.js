@@ -5,7 +5,6 @@ import bcrypt from "bcrypt";
 export async function POST(request) {
   try {
     const usuario = await request.json();
-    console.log(usuario);
     
     const { contraseña, nombre } = usuario;
     const passwordHash = await bcrypt.hash(contraseña, 10);
