@@ -96,6 +96,7 @@
 
 .acciones {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 12px;
   margin-top: 8px;
@@ -103,12 +104,33 @@
   border-top: 1px solid var(--borde-barra-navegacion);
 }
 
+.boton_eliminar,
 .boton_cancelar,
 .boton_guardar {
   border-radius: 10px;
   padding: 11px 18px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.boton_eliminar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  border: 1px solid #c73c3c;
+  color: #c73c3c;
+  background: transparent;
+}
+
+.boton_eliminar i {
+  display: flex;
+}
+
+.boton_eliminar:hover:not(:disabled) {
+  background: rgb(199 60 60 / 10%);
+  box-shadow: 0 4px 12px rgb(199 60 60 / 25%);
+  transform: translateY(-2px);
 }
 
 .boton_cancelar {
@@ -123,7 +145,43 @@
   background: linear-gradient(135deg, #6657f5, #8668ee);
 }
 
-.boton_guardar:disabled {
+.boton_eliminar,
+.boton_cancelar,
+.boton_guardar {
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boton_cancelar:hover:not(:disabled) {
+  background: var(--color-acento1);
+  border-color: var(--color-acento);
+  transform: translateY(-2px);
+}
+
+.boton_guardar:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 12px rgb(102 87 245 / 30%);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton_eliminar,
+  .boton_cancelar,
+  .boton_guardar {
+    transition: none;
+  }
+
+  .boton_eliminar:hover:not(:disabled),
+  .boton_cancelar:hover:not(:disabled),
+  .boton_guardar:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+.boton_eliminar:disabled,
+.boton_cancelar:disabled,
+.boton_guardar:disabled,
+.boton_cerrar:disabled {
   cursor: wait;
   opacity: 0.7;
 }

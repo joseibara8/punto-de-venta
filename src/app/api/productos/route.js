@@ -1,4 +1,7 @@
 ﻿import { pool } from "@/libs/db";
+import { sessionOptions } from "@/libs/session";
+import { getIronSession } from "iron-session";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 export async function GET() {
@@ -65,6 +68,63 @@ export async function PUT(request) {
     console.error("Error al actualizar producto:", error);
     return NextResponse.json(
       { error: "No se pudo actualizar el producto" },
+      { status: 500 },
+    );
+  }
+}
+
+export async function DELETE(request) {
+  try {
+    const session = await getIronSession(await cookies(), sessionOptions);
+
+    if (!session.user?.id) {
+      return NextResponse.json(
+        { error: "Inicia sesión para eliminar productos" },
+        { status: 401 },
+      );
+    }
+
+    let producto;
+    try {
+      producto = await request.json();
+    } catch {
+      return NextResponse.json(
+        { error: "Los datos del producto no son válidos" },
+        { status: 400 },
+      );
+    }
+
+    const id = Number(producto?.id);
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return NextResponse.json(
+        { error: "El ID del producto no es válido" },
+        { status: 400 },
+      );
+    }
+
+    const result = await pool.query(
+      "DELETE FROM productos WHERE id = $1 RETURNING id",
+      [id],
+    );
+
+    if (result.rowCount === 0) {
+      return NextResponse.json(
+        { error: "Producto no encontrado" },
+        { status: 404 },
+      );
+    }
+
+    return NextResponse.json({ mensaje: "Producto eliminado correctamente" });
+  } catch (error) {
+    console.error("Error al eliminar producto:", error);
+    if (error.code === "23503") {
+      return NextResponse.json(
+        { error: "No se puede eliminar el producto porque tiene registros asociados" },
+        { status: 409 },
+      );
+    }
+    return NextResponse.json(
+      { error: "No se pudo eliminar el producto" },
       { status: 500 },
     );
   }

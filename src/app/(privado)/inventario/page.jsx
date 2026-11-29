@@ -118,7 +118,7 @@ export default function Inventario() {
         <EditarProductoModal
           producto={productoEditar}
           onCerrar={() => setProductoEditar(null)}
-          onGuardado={async () => {
+          onActualizado={async () => {
             await cargarProductos();
             setProductoEditar(null);
           }}
