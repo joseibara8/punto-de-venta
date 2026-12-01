@@ -1,9 +1,30 @@
 .aplicacion {
   display: flex;
+  min-width: 0;
   min-height: 100dvh;
 }
 
 .contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+.contenido > main {
+  display: flex;
   flex: 1;
   min-width: 0;
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .aplicacion {
+    flex-direction: column;
+  }
+
+  .contenido {
+    min-height: 0;
+  }
 }

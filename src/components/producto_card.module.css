@@ -1,51 +1,62 @@
-.contenedor{
-    background-color: var(--fondo-barra-navegacion);
-    display: flex;
-    flex-direction: column;
-    gap: 8px    ;
-    padding: 15px;
-    border-radius: 12px;
-    box-shadow: var(--sombra-amplia);
-    border: 1px solid var(--borde-barra-navegacion);
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 190px;
+  gap: 8px;
+  padding: 15px;
+  border: 2px solid var(--borde-barra-navegacion);
+  border-radius: 12px;
+  background-color: var(--fondo-barra-navegacion);
+  box-shadow: var(--sombra-amplia);
 }
-.contenedor h4{
-    font-size: 22px;
-}
-.contenedor{
-    display: flex;
-    height: 100%;
-    border: 2px solid var(--borde-barra-navegacion);
-    
-}
-.boton_agregar {
-    margin-top: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 8px;
-    background-color: var(--color-boton);
-    color: #fff;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: var(--sombra-hover);
-    transition: transform .2s ease,box-shadow .2s linear;
 
+.contenedor h4 {
+  overflow-wrap: anywhere;
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+
+.boton_agregar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-boton);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--sombra-hover);
+  transition: transform 0.2s ease, box-shadow 0.2s linear;
 }
 
 .boton_agregar:hover {
-    transform: translateY(-2px);
-     box-shadow: var(--sombra-amplia);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-amplia);
 }
 
 .boton_agregar:focus-visible {
-    outline: 2px solid var(--color-acento);
-    outline-offset: 3px;
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
 }
 
 .boton_agregar i {
-    display: inline-flex;
+  display: inline-flex;
+}
+
+@media (max-width: 640px) {
+  .contenedor {
+    min-height: 170px;
+    padding: 12px;
+  }
+
+  .boton_agregar {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
 }

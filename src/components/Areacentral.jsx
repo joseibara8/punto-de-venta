@@ -30,7 +30,8 @@ export default function AreaCentral({ agregarProducto }) {
           <i className="fi fi-rr-search"></i>
           <input
             type="search"
-            placeholder="Escribe el nombre del producto que quieras buscar "
+            aria-label="Buscar productos"
+            placeholder="Buscar producto por nombre"
             onChange={(e) => setValorinput(e.target.value)}
           />
         </div>

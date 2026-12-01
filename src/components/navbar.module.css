@@ -239,3 +239,113 @@
     transform: none;
   }
 }
+
+@media (max-width: 700px) {
+  .navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 12px 16px;
+  }
+
+  .negocio {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .nombre {
+    overflow: hidden;
+    font-size: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .iconoTienda {
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .seccion {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    order: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    font-size: 20px;
+  }
+
+  .acciones {
+    grid-column: 2;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .cajero {
+    min-width: 0;
+  }
+
+  .cajero i {
+    font-size: 16px;
+  }
+
+  .cajero_nombre {
+    min-width: 0;
+    gap: 4px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .cajero_nombre :last-child {
+    overflow: hidden;
+    max-width: 24vw;
+    padding: 6px 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .separadorTema {
+    gap: 6px;
+    padding-left: 8px;
+  }
+
+  .botonTema {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .errorSesion {
+    padding-inline: 16px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar {
+    padding-inline: 12px;
+  }
+
+  .cajero_nombre > span:first-child {
+    display: none;
+  }
+
+  .cajero_nombre :last-child {
+    max-width: 27vw;
+  }
+
+  .separadorTema {
+    padding-left: 6px;
+  }
+
+  .botonTema {
+    width: 36px;
+    height: 36px;
+  }
+}
