@@ -168,7 +168,7 @@ export async function POST(request) {
       )
     ) {
       return NextResponse.json(
-        { error: "Hay un campo vacío" },
+        { error: "*rellena todos los campos*" },
         { status: 400 },
       );
     }

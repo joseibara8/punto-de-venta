@@ -22,7 +22,7 @@ export default function Inventario() {
   const [busqueda, setBusqueda] = useState("");
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("");
   const[error,setError] = useState("");
-
+  
   if (cargando) return <p>Cargando productos...</p>;
 
   const textoBuscado = normalizarTexto(busqueda);
@@ -62,7 +62,10 @@ export default function Inventario() {
         <h2 className={estilos.titulo}>inventario</h2>
         <button
           className={estilos.boton_agregar}
-          onClick={() => setModalAbierto(true)}
+          onClick={() => {setModalAbierto(true)
+            setError("")
+          }}
+          
           type="button"
         >
           <i className="fi fi-rr-plus" aria-hidden="true"></i>
@@ -113,6 +116,7 @@ export default function Inventario() {
         <Crear_producto
           guardar={guardar}
           error={error}
+          limpiarError={() => setError("")}
           onCerrar={() => setModalAbierto(false)}
         />
       )}

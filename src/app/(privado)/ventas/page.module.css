@@ -69,7 +69,9 @@
   font-size: 22px;
 }
 .contenedor_inputs {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 15px;
   padding: 20px 0;
 }
 .boton_ordenar {
@@ -133,4 +135,50 @@ justify-content: start;
 
 .contenedor_indicadores span:last-child{
 justify-content: end;
+}
+.select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 44px 0 16px;
+  border: 1px solid var(--borde-barra-navegacion);
+  border-radius: 12px;
+  color: var(--color-texto-pagina);
+  background-color: var(--fondo-barra-navegacion);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-acento) 50%),
+    linear-gradient(135deg, var(--color-acento) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 14px) 50%;
+  background-repeat: no-repeat;
+  background-size: 6px 6px, 6px 6px;
+  box-shadow: var(--sombra-suave);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.select:hover {
+  border-color: var(--color-acento);
+  box-shadow: var(--sombra-hover);
+  transform: translateY(-1px);
+}
+
+.select:focus-visible {
+  border-color: var(--color-acento);
+  outline: 2px solid var(--color-acento1);
+  outline-offset: 3px;
+}
+
+.select option {
+  padding: 10px;
+  color: var(--color-texto-pagina);
+  background: var(--fondo-barra-navegacion);
+  font-weight: 400;
 }

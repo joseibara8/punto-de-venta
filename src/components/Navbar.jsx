@@ -12,7 +12,6 @@ export default function Navbar() {
   const [error, setError] = useState("");
   const [cerrandoSesion, setCerrandoSesion] = useState(false);
   const [errorSesion, setErrorSesion] = useState("");
-  const [cajero, setCajero] = useState(cajero_actual);
 
   function cambiarTema() {
     const siguienteTema = tema === "light" ? "dark" : "light";
