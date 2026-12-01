@@ -88,3 +88,16 @@
   outline: 2px solid var(--color-acento);
   outline-offset: 2px;
 }
+
+
+.error{
+  color: red;
+}
+
+.cajero{
+  display: flex;
+}
+
+.cajero_nombre{
+  display: flex;
+}

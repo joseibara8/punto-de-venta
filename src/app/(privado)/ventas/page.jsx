@@ -7,9 +7,58 @@ import VentaModal from "@/components/VentaModal";
 import { useVentas } from "@/context/VentasContext";
 
 export default function Ventas() {
-  const {caja, cargandoCaja, errorCaja, ventas, cargandoVentas, errorVentas} = useVentas()
+  const { caja, cargandoCaja, errorCaja, ventas, cargandoVentas, errorVentas } =
+    useVentas();
   const [ventaSeleccionada, setVentaSeleccionada] = useState(null);
+  const [ordenarPorProductos, setOrdenarPorProductos] = useState(false);
+  const [cargando, setcargando] = useState(false);
+  const [cajeros, setCajeros] = useState([]);
+  const [error, setError] = useState("");
+  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("");
 
+  async function cargarUsuarios() {
+    setcargando(true);
+    setError("");
+
+    try {
+      const respuesta = await fetch("/api/auth/usuario");
+
+      const datos = await respuesta.json();
+      console.log(datos);
+
+      if (!respuesta.ok) {
+        throw new Error(datos.error ?? "No se pudieron cargar los cajeros");
+      }
+
+      setCajeros(datos);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setcargando(false);
+    }
+  }
+
+  useEffect(() => {
+    cargarUsuarios();
+  }, []);
+
+
+  let ventas_categoria = [];
+
+if (categoriaSeleccionada) {
+  ventas_categoria = ventas.filter(
+    (venta) => venta.cajero === categoriaSeleccionada
+  );
+} else {
+  ventas_categoria = ventas;
+}
+
+const ventasOrdenadas = ordenarPorProductos
+  ? [...ventas_categoria].sort(
+      (a, b) =>
+        Number(b.cantidad_de_productos) - Number(a.cantidad_de_productos)
+    )
+  : ventas_categoria;
   const cajaActual = caja[0] ?? {};
 
   return (
@@ -44,15 +93,27 @@ export default function Ventas() {
         </div>
       </div>
       <div className={estilos.contenedor_inputs}>
-        <div className={estilos.contenedor_search}>
-          <div className={estilos.barra_busqueda}>
-            <i className="fi fi-rr-search" aria-hidden="true"></i>
-            <input
-              type="search"
-              placeholder="Escribe el numero de venta del ticket que quieras buscar"
-            />
-          </div>
-        </div>
+        <button
+          className={estilos.boton_ordenar}
+          type="button"
+          aria-pressed={ordenarPorProductos}
+          onClick={() => setOrdenarPorProductos((actual) => !actual)}
+        >
+          <i className="fi fi-rr-chart-histogram" aria-hidden="true"></i>
+          mayor a menor
+        </button>
+        <select
+          className={estilos.select}
+          value={categoriaSeleccionada}
+          onChange={(e) => setCategoriaSeleccionada(e.target.value)}
+        >
+          <option value="">Todos los cajeros</option>
+          {cajeros.map((cajero) => (
+            <option key={cajero.id} value={cajero.nombre}>
+              {cajero.nombre}
+            </option>
+          ))}
+        </select>
       </div>
       <div className={estilos.contenedor_ventas}>
         <div className={estilos.contenedor_indicadores}>
@@ -64,7 +125,7 @@ export default function Ventas() {
           <span>Acciones</span>
         </div>
         <Cargar_ventas
-          ventas={ventas}
+          ventas={ventasOrdenadas}
           cargando={cargandoVentas}
           error={errorVentas}
           onVerDetalle={setVentaSeleccionada}

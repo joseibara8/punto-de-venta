@@ -21,7 +21,8 @@ export default function Inventario() {
   const [productoEditar, setProductoEditar] = React.useState(null);
   const [busqueda, setBusqueda] = useState("");
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("");
-
+  const[error,setError] = useState("");
+  
   if (cargando) return <p>Cargando productos...</p>;
 
   const textoBuscado = normalizarTexto(busqueda);
@@ -39,6 +40,7 @@ export default function Inventario() {
   });
 
   async function guardar(productoNuevo) {
+    setError("")
     const res = await fetch("/api/productos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -46,8 +48,8 @@ export default function Inventario() {
     });
 
     if (!res.ok) {
-
-      console.error("No se pudo agregar el producto");
+      const data = await res.json();
+      setError(data.error ?? "No se pudo crear el producto");
       return;
     }
 
@@ -60,7 +62,10 @@ export default function Inventario() {
         <h2 className={estilos.titulo}>inventario</h2>
         <button
           className={estilos.boton_agregar}
-          onClick={() => setModalAbierto(true)}
+          onClick={() => {setModalAbierto(true)
+            setError("")
+          }}
+          
           type="button"
         >
           <i className="fi fi-rr-plus" aria-hidden="true"></i>
@@ -110,6 +115,8 @@ export default function Inventario() {
       {modalAbierto && (
         <Crear_producto
           guardar={guardar}
+          error={error}
+          limpiarError={() => setError("")}
           onCerrar={() => setModalAbierto(false)}
         />
       )}
@@ -118,7 +125,7 @@ export default function Inventario() {
         <EditarProductoModal
           producto={productoEditar}
           onCerrar={() => setProductoEditar(null)}
-          onGuardado={async () => {
+          onActualizado={async () => {
             await cargarProductos();
             setProductoEditar(null);
           }}

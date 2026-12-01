@@ -16,11 +16,13 @@ function crearFormulario(producto) {
 export default function EditarProductoModal({
   producto,
   onCerrar,
-  onGuardado,
+  onActualizado,
 }) {
   const [formulario, setFormulario] = useState(() => crearFormulario(producto));
   const [guardando, setGuardando] = useState(false);
+  const [eliminando, setEliminando] = useState(false);
   const [error, setError] = useState("");
+  const procesando = guardando || eliminando;
 
   function cambiarCampo(evento) {
     setFormulario((actual) => ({
@@ -31,6 +33,7 @@ export default function EditarProductoModal({
 
   async function guardar(evento) {
     evento.preventDefault();
+    if (procesando) return;
     setGuardando(true);
     setError("");
 
@@ -46,7 +49,7 @@ export default function EditarProductoModal({
         throw new Error(datos.error ?? "No se pudo actualizar el producto");
       }
 
-      await onGuardado();
+      await onActualizado();
     } catch (error) {
       setError(error.message);
     } finally {
@@ -54,8 +57,38 @@ export default function EditarProductoModal({
     }
   }
 
+  async function eliminar() {
+    if (procesando || !window.confirm(
+      `¿Eliminar el producto "${producto.nombre}"? Esta acción no se puede deshacer.`,
+    )) {
+      return;
+    }
+
+    setEliminando(true);
+    setError("");
+
+    try {
+      const respuesta = await fetch("/api/productos", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: producto.id }),
+      });
+      const datos = await respuesta.json();
+
+      if (!respuesta.ok) {
+        throw new Error(datos.error ?? "No se pudo eliminar el producto");
+      }
+
+      await onActualizado();
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setEliminando(false);
+    }
+  }
+
   return (
-    <div className={estilos.fondo} onMouseDown={onCerrar}>
+    <div className={estilos.fondo} onMouseDown={() => !procesando && onCerrar()}>
       <div
         className={estilos.modal}
         role="dialog"
@@ -67,6 +100,8 @@ export default function EditarProductoModal({
           className={estilos.boton_cerrar}
           type="button"
           onClick={onCerrar}
+          aria-label="Cerrar ventana"
+          disabled={procesando}
         >
           <i className="fi fi-rr-cross" aria-hidden="true"></i>
         </button>
@@ -145,16 +180,26 @@ export default function EditarProductoModal({
 
           <div className={estilos.acciones}>
             <button
+              className={estilos.boton_eliminar}
+              type="button"
+              onClick={eliminar}
+              disabled={procesando}
+            >
+              <i className="fi fi-rr-trash" aria-hidden="true" />
+              {eliminando ? "Eliminando..." : "Eliminar producto"}
+            </button>
+            <button
               className={estilos.boton_cancelar}
               type="button"
               onClick={onCerrar}
+              disabled={procesando}
             >
               Cancelar
             </button>
             <button
               className={estilos.boton_guardar}
               type="submit"
-              disabled={guardando}
+              disabled={procesando}
             >
               {guardando ? "Guardando..." : "Guardar cambios"}
             </button>

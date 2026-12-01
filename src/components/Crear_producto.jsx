@@ -2,12 +2,13 @@
 import React, { useState } from "react";
 import estilos from "./crear_producto.module.css";
 
-export default function Crear_producto({ guardar, onCerrar }) {
+export default function Crear_producto({ guardar, onCerrar, error,limpiarError}) {
   const [nombre, setNombre] = useState("");
   const [categoria, setCategoria] = useState("");
   const [cantidad, setCantidad] = useState("");
   const [precio, setPrecio] = useState("");
   const [costo, setCosto] = useState("");
+
 
   return (
     <div className={estilos.fondo}>
@@ -23,7 +24,10 @@ export default function Crear_producto({ guardar, onCerrar }) {
                 type="text"
                 placeholder="nombre del producto..."
                 value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
+                onChange={(e) => {
+                  setNombre(e.target.value);
+                  limpiarError();
+                }}
               />
             </div>
             <div className={estilos.contenedor_inputs}>
@@ -32,7 +36,10 @@ export default function Crear_producto({ guardar, onCerrar }) {
                 placeholder="refrescos"
                 type="text"
                 value={categoria}
-                onChange={(e) => setCategoria(e.target.value)}
+                onChange={(e) => {
+                  setCategoria(e.target.value);
+                  limpiarError();
+                }}
               />
             </div>
             <div className={estilos.contenedor_inputs}>
@@ -41,7 +48,10 @@ export default function Crear_producto({ guardar, onCerrar }) {
                 placeholder="22"
                 type="text"
                 value={cantidad}
-                onChange={(e) => setCantidad(e.target.value)}
+                onChange={(e) => {
+                  setCantidad(e.target.value);
+                  limpiarError();
+                }}
               />
             </div>
             <div className={estilos.contenedor_inputs}>
@@ -50,7 +60,10 @@ export default function Crear_producto({ guardar, onCerrar }) {
                 placeholder="25.00"
                 type="text"
                 value={precio}
-                onChange={(e) => setPrecio(e.target.value)}
+                onChange={(e) => {
+                  setPrecio(e.target.value);
+                  limpiarError();
+                }}
               />
             </div>
             <div className={estilos.contenedor_inputs}>
@@ -59,12 +72,19 @@ export default function Crear_producto({ guardar, onCerrar }) {
                 placeholder="20.00"
                 type="text"
                 value={costo}
-                onChange={(e) => setCosto(e.target.value)}
+                onChange={(e) => {
+                  setCosto(e.target.value);
+                  limpiarError();
+                }}
               />
             </div>
           </div>
           <div className={estilos.acciones}>
-            <button className={estilos.boton_cancelar} type="button" onClick={onCerrar}>
+            <button
+              className={estilos.boton_cancelar}
+              type="button"
+              onClick={onCerrar}
+            >
               Cancelar
             </button>
             <button
@@ -74,9 +94,9 @@ export default function Crear_producto({ guardar, onCerrar }) {
                 guardar({
                   nombre,
                   categoria,
-                  cantidad: Number(Number(cantidad).toFixed(2)),
-                  precio: Number(Number(precio).toFixed(2)),
-                  costo: Number(Number(costo).toFixed(2)),
+                  cantidad: cantidad,
+                  precio: precio,
+                  costo: costo,
                 })
               }
             >
@@ -84,6 +104,7 @@ export default function Crear_producto({ guardar, onCerrar }) {
             </button>
           </div>
         </div>
+        <span className={estilos.error}>{error}</span>
       </div>
     </div>
   );
