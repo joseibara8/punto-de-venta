@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import estilos from "./crear_producto.module.css";
 
-export default function Crear_producto({ guardar, onCerrar }) {
+export default function Crear_producto({ guardar, onCerrar,error}) {
   const [nombre, setNombre] = useState("");
   const [categoria, setCategoria] = useState("");
   const [cantidad, setCantidad] = useState("");
@@ -74,9 +74,9 @@ export default function Crear_producto({ guardar, onCerrar }) {
                 guardar({
                   nombre,
                   categoria,
-                  cantidad: Number(Number(cantidad).toFixed(2)),
-                  precio: Number(Number(precio).toFixed(2)),
-                  costo: Number(Number(costo).toFixed(2)),
+                  cantidad: cantidad,
+                  precio: precio,
+                  costo: costo,
                 })
               }
             >
@@ -84,6 +84,7 @@ export default function Crear_producto({ guardar, onCerrar }) {
             </button>
           </div>
         </div>
+      <span className={estilos.error}>{error}</span>
       </div>
     </div>
   );

@@ -21,6 +21,7 @@ export default function Inventario() {
   const [productoEditar, setProductoEditar] = React.useState(null);
   const [busqueda, setBusqueda] = useState("");
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("");
+  const[error,setError] = useState("");
 
   if (cargando) return <p>Cargando productos...</p>;
 
@@ -39,6 +40,7 @@ export default function Inventario() {
   });
 
   async function guardar(productoNuevo) {
+    setError("")
     const res = await fetch("/api/productos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -46,8 +48,8 @@ export default function Inventario() {
     });
 
     if (!res.ok) {
-
-      console.error("No se pudo agregar el producto");
+      const data = await res.json();
+      setError(data.error ?? "No se pudo crear el producto");
       return;
     }
 
@@ -110,6 +112,7 @@ export default function Inventario() {
       {modalAbierto && (
         <Crear_producto
           guardar={guardar}
+          error={error}
           onCerrar={() => setModalAbierto(false)}
         />
       )}

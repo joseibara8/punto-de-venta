@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import estilos from "./page.module.css";
 import Cargar_ventas from "@/components/Cargar_ventas";
 import VentaModal from "@/components/VentaModal";
@@ -9,6 +9,13 @@ import { useVentas } from "@/context/VentasContext";
 export default function Ventas() {
   const {caja, cargandoCaja, errorCaja, ventas, cargandoVentas, errorVentas} = useVentas()
   const [ventaSeleccionada, setVentaSeleccionada] = useState(null);
+  const [ordenarPorProductos, setOrdenarPorProductos] = useState(false);
+
+  const ventasOrdenadas = ordenarPorProductos
+    ? [...ventas].sort(
+        (a, b) => Number(b.cantidad_de_productos) - Number(a.cantidad_de_productos),
+      )
+    : ventas;
 
   const cajaActual = caja[0] ?? {};
 
@@ -44,15 +51,15 @@ export default function Ventas() {
         </div>
       </div>
       <div className={estilos.contenedor_inputs}>
-        <div className={estilos.contenedor_search}>
-          <div className={estilos.barra_busqueda}>
-            <i className="fi fi-rr-search" aria-hidden="true"></i>
-            <input
-              type="search"
-              placeholder="Escribe el numero de venta del ticket que quieras buscar"
-            />
-          </div>
-        </div>
+        <button
+          className={estilos.boton_ordenar}
+          type="button"
+          aria-pressed={ordenarPorProductos}
+          onClick={() => setOrdenarPorProductos((actual) => !actual)}
+        >
+          <i className="fi fi-rr-chart-histogram" aria-hidden="true"></i>
+          Más productos vendidos a menos
+        </button>
       </div>
       <div className={estilos.contenedor_ventas}>
         <div className={estilos.contenedor_indicadores}>
@@ -64,7 +71,7 @@ export default function Ventas() {
           <span>Acciones</span>
         </div>
         <Cargar_ventas
-          ventas={ventas}
+          ventas={ventasOrdenadas}
           cargando={cargandoVentas}
           error={errorVentas}
           onVerDetalle={setVentaSeleccionada}
