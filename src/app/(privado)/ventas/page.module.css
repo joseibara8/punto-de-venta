@@ -102,8 +102,11 @@
   transform: translateY(-1px);
 }
 
-.boton_ordenar:focus-visible {
-  outline: 2px solid var(--color-acento);
+
+
+.boton_ordenar:focus{
+  border-color: var(--color-acento);
+  outline: 2px solid var(--color-acento1);
   outline-offset: 3px;
 }
 

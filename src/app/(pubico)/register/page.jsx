@@ -58,6 +58,8 @@ export default function Register() {
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
           />
+                <span className={estilos.error}>{mensaje === "*nombre vacio*" ? mensaje : ""}</span>
+                <span className={estilos.error}>{mensaje === "*Este nombre ya esta registrado*" ? mensaje : ""}</span>
 
           <label htmlFor="register-contrasena">Contraseña</label>
           <input
@@ -70,6 +72,7 @@ export default function Register() {
             value={contraseña}
             onChange={(e) => setContraseña(e.target.value)}
           />
+          <span className={estilos.error}>{mensaje === "*contraseña vacia*" ? mensaje : ""}</span>
 
           <button onClick={registrar}>Registrarse</button>
         </form>
@@ -77,6 +80,11 @@ export default function Register() {
         <p className={estilos.pie}>
           ¿Ya tienes cuenta? <Link href="/login">Inicia sesión</Link>
         </p>
+        <div>
+
+
+      
+        </div>
       </section>
     </div>
   );
