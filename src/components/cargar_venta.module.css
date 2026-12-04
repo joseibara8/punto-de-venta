@@ -43,6 +43,7 @@
 .contenedor_accion {
   display: flex;
   justify-content: center;
+  min-width: 0;
 }
 
 .boton_detalle {
@@ -51,6 +52,8 @@
   justify-content: center;
   gap: 7px;
   min-height: 36px;
+  min-width: 0;
+  max-width: 100%;
   padding: 8px 12px;
   border: 1px solid var(--color-acento);
   border-radius: 9px;
@@ -58,6 +61,8 @@
   color: var(--color-acento);
   font-size: 13px;
   font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -68,7 +73,15 @@
 
 .boton_detalle i {
   display: flex;
+  flex-shrink: 0;
   font-size: 15px;
+}
+
+.boton_detalle span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .boton_detalle:hover {
@@ -98,9 +111,6 @@
     padding: 8px;
   }
 
-  .boton_detalle span {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
