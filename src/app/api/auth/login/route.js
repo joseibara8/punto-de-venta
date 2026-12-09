@@ -8,7 +8,8 @@ import { sessionOptions } from "@/libs/session";
 export async function POST(request) {
   try {
     const data = await request.json();
-    const { contraseña, nombre } = data;
+    const nombre = data.nombre.trim();
+    const contraseña = data.contraseña.trim();
 
     const resultado = await pool.query(
       `SELECT * FROM usuarios 
