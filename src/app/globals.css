@@ -90,22 +90,6 @@ textarea {
   font: inherit;
 }
 
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="search"]) {
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="search"]):focus {
-  border-color: var(--color-acento);
-  box-shadow: 0 0 0 3px var(--color-acento1);
-  outline: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="search"]) {
-    transition: none;
-  }
-}
-
 @media (max-width: 640px) {
   html {
     scroll-padding-top: 140px;

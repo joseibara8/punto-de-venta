@@ -9,19 +9,6 @@ export async function POST(request) {
   try {
     const data = await request.json();
     const { contraseña, nombre } = data;
-  
-    if (nombre === "") {
-      return NextResponse.json(
-        { error: "*Nombre vacio*" },
-        { status: 400 },
-      );
-    }
-    if (contraseña === "") {
-      return NextResponse.json(
-        { error: "*Contraseña vacia*" },
-        { status: 400 },
-      );
-    }
 
     const resultado = await pool.query(
       `SELECT * FROM usuarios 
@@ -30,7 +17,7 @@ export async function POST(request) {
     );
     if (resultado.rows.length === 0) {
       return NextResponse.json(
-        { error: "*Este nombre no esta registrado*" },
+        { error_correo: "*este nombre no esta registrado*" },
         { status: 401 },
       );
     }
@@ -39,7 +26,7 @@ export async function POST(request) {
     const coincide = await bcrypt.compare(contraseña, usuario.contraseña);
     if (!coincide) {
       return NextResponse.json(
-        { error: "*Contraseña incorrecta*" },
+        { error_contraseña: "contraseña incorrecta" },
         { status: 401 },
       );
     }

@@ -7,32 +7,6 @@ export async function POST(request) {
     const usuario = await request.json();
     
     const { contraseña, nombre } = usuario;
-
-    if ( nombre === "") {
-      return NextResponse.json(
-        { mensaje: "*nombre vacio*" },
-        { status: 400 }
-      );
-    }
-     if ( contraseña === "") {
-      return NextResponse.json(
-        { mensaje: "*contraseña vacia*" },
-        { status: 400 }
-      );
-    }
-    const resultado1 = await pool.query(
-      `SELECT * FROM usuarios 
-      WHERE nombre = $1`,
-      [nombre]
-    );
-
-    if (resultado1.rows.length > 0) {
-      return NextResponse.json(
-        { mensaje: "*Este nombre ya esta registrado*" },
-        { status: 400 }
-      );
-    }
-
     const passwordHash = await bcrypt.hash(contraseña, 10);
 
 
