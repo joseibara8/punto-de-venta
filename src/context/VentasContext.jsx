@@ -15,37 +15,20 @@ async function consultar(url, mensajeError) {
 const VentasContext = createContext(null);
 
 export function VentasProvider({ children }) {
-  const [caja, setCaja] = useState([]);
-  const [cargandoCaja, setCargandoCaja] = useState(true);
-  const [errorCaja, setErrorCaja] = useState("");
   const [ventas, setVentas] = useState([]);
   const [cargandoVentas, setCargandoVentas] = useState(true);
   const [errorVentas, setErrorVentas] = useState("");
 
   const actualizarDatos = useCallback(async () => {
-    setCargandoCaja(true);
     setCargandoVentas(true);
-    setErrorCaja("");
     setErrorVentas("");
 
-    const [resultadoCaja, resultadoVentas] = await Promise.allSettled([
-      consultar("/api/caja", "No se pudo cargar la caja"),
-      consultar("/api/venta", "No se pudieron cargar las ventas"),
-    ]);
-
-    if (resultadoCaja.status === "fulfilled") {
-      setCaja(resultadoCaja.value);
-    } else {
-      setErrorCaja(resultadoCaja.reason.message);
+    try {
+      setVentas(await consultar("/api/venta", "No se pudieron cargar las ventas"));
+    } catch (error) {
+      setErrorVentas(error.message);
     }
 
-    if (resultadoVentas.status === "fulfilled") {
-      setVentas(resultadoVentas.value);
-    } else {
-      setErrorVentas(resultadoVentas.reason.message);
-    }
-
-    setCargandoCaja(false);
     setCargandoVentas(false);
   }, []);
 
@@ -56,9 +39,6 @@ export function VentasProvider({ children }) {
   return (
     <VentasContext.Provider
       value={{
-        caja,
-        cargandoCaja,
-        errorCaja,
         ventas,
         cargandoVentas,
         errorVentas,

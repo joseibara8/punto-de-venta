@@ -9,7 +9,6 @@ const opciones = [
   { nombre: "Ventas", icono: "receipt" },
   { nombre: "Inventario", icono: "boxes" },
   { nombre: "Reportes", icono: "chart-histogram" },
-  { nombre: "Configuración", icono: "settings" },
 ];
 
 function Nav_izquierdo() {
@@ -17,8 +16,30 @@ function Nav_izquierdo() {
   const router = useRouter();
   const [activo, setActivo] = useState("Punto de venta");
   const [contraido, setContraido] = useState(false);
+  const [cerrandoSesion, setCerrandoSesion] = useState(false);
+  const [confirmarCierre, setConfirmarCierre] = useState(false);
+  const [errorSesion, setErrorSesion] = useState("");
   const apartadoActivo =
     pathname === "/inventario" ? "Inventario" : activo;
+
+  async function cerrarSesion() {
+    if (cerrandoSesion) return;
+    setCerrandoSesion(true);
+    setErrorSesion("");
+
+    try {
+      const respuesta = await fetch("/api/auth/logout", { method: "POST" });
+
+      if (!respuesta.ok) {
+        throw new Error("No se pudo cerrar la sesión. Inténtalo de nuevo.");
+      }
+
+      window.location.replace("/login");
+    } catch (error) {
+      setErrorSesion(error.message || "No se pudo cerrar la sesión.");
+      setCerrandoSesion(false);
+    }
+  }
 
   return (
     <aside
@@ -77,7 +98,68 @@ function Nav_izquierdo() {
             <span>{nombre}</span>
           </button>
         ))}
+        <button
+          type="button"
+          className={`${estilos.boton} ${estilos.cerrarSesion}`}
+          aria-label={cerrandoSesion ? "Cerrando sesión" : "Cerrar sesión"}
+          title={contraido ? "Cerrar sesión" : undefined}
+          disabled={cerrandoSesion}
+          onClick={() => setConfirmarCierre(true)}
+        >
+          <i className="fi fi-rr-sign-out-alt" aria-hidden="true" />
+          <span>{cerrandoSesion ? "Cerrando sesión…" : "Cerrar sesión"}</span>
+        </button>
       </nav>
+
+      {confirmarCierre && (
+        <div
+          className={estilos.modalFondo}
+          onMouseDown={(evento) => {
+            if (evento.target === evento.currentTarget) {
+              setConfirmarCierre(false);
+            }
+          }}
+        >
+          <section
+            className={estilos.modal}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-confirmar-cierre"
+            onKeyDown={(evento) => {
+              if (evento.key === "Escape") setConfirmarCierre(false);
+            }}
+          >
+            <h2 id="titulo-confirmar-cierre">¿Quieres cerrar sesión?</h2>
+            <p>Se cerrará tu sesión actual.</p>
+            <div className={estilos.accionesModal}>
+              <button
+                type="button"
+                className={estilos.cancelarModal}
+                autoFocus
+                onClick={() => setConfirmarCierre(false)}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className={estilos.confirmarModal}
+                onClick={() => {
+                  setConfirmarCierre(false);
+                  cerrarSesion();
+                }}
+              >
+                Sí, cerrar sesión
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {errorSesion && (
+        <p className={estilos.errorSesion} role="alert">
+          {errorSesion}
+        </p>
+      )}
 
       <div className={estilos.pie}>
         <span className={estilos.avatar} aria-hidden="true">

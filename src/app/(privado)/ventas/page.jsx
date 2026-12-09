@@ -7,7 +7,7 @@ import VentaModal from "@/components/VentaModal";
 import { useVentas } from "@/context/VentasContext";
 
 export default function Ventas() {
-  const { caja, cargandoCaja, errorCaja, ventas, cargandoVentas, errorVentas } =
+  const { ventas, cargandoVentas, errorVentas } =
     useVentas();
   const [ventaSeleccionada, setVentaSeleccionada] = useState(null);
   const [ordenarPorProductos, setOrdenarPorProductos] = useState(false);
@@ -59,38 +59,10 @@ const ventasOrdenadas = ordenarPorProductos
         Number(b.cantidad_de_productos) - Number(a.cantidad_de_productos)
     )
   : ventas_categoria;
-  const cajaActual = caja[0] ?? {};
-
   return (
     <div className={estilos.contenedor}>
       <div className={estilos.contenedor_titulo}>
         <h2 className={estilos.titulo}>ventas</h2>
-        <span className={estilos.subtitulo}>Historial y Resumen de Ventas</span>
-      </div>
-      <div className={estilos.contenedor_subtitulos}>
-        <div className={estilos.subtitulo}>
-          <i className="fi fi-rr-receipt" aria-hidden="true"></i>
-          <div className={estilos.contenido_subtitulo}>
-            <span>Ventas de hoy</span>
-            <span>{cargandoCaja ? "..." : (cajaActual.numero_venta ?? 0)}</span>
-          </div>
-        </div>
-        <div className={estilos.subtitulo}>
-          <i className="fi fi-rr-money" aria-hidden="true"></i>
-          <div className={estilos.contenido_subtitulo}>
-            <span>Ganancias hoy</span>
-            <span>
-              {cargandoCaja ? "..." : `${cajaActual.ganancias ?? 0}$`}
-            </span>
-          </div>
-        </div>
-        <div className={estilos.subtitulo}>
-          <i className="fi fi-rr-chart-histogram" aria-hidden="true"></i>
-          <div className={estilos.contenido_subtitulo}>
-            <span>Total vendido</span>
-            <span>{cargandoCaja ? "..." : `${cajaActual.total ?? 0}$`}</span>
-          </div>
-        </div>
       </div>
       <div className={estilos.contenedor_inputs}>
         <button
@@ -131,7 +103,6 @@ const ventasOrdenadas = ordenarPorProductos
           onVerDetalle={setVentaSeleccionada}
         />
       </div>
-      {errorCaja && <p role="alert">{errorCaja}</p>}
       {ventaSeleccionada && (
         <VentaModal
           venta={ventaSeleccionada}

@@ -10,32 +10,11 @@ export default function Navbar() {
   const { nombre: cajero_actual } = useSession();
   const [cargando, setcargando] = useState(false);
   const [error, setError] = useState("");
-  const [cerrandoSesion, setCerrandoSesion] = useState(false);
-  const [errorSesion, setErrorSesion] = useState("");
 
   function cambiarTema() {
     const siguienteTema = tema === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = siguienteTema;
     setTema(siguienteTema);
-  }
-
-  async function cerrarSesion() {
-    if (cerrandoSesion) return;
-    setCerrandoSesion(true);
-    setErrorSesion("");
-
-    try {
-      const respuesta = await fetch("/api/auth/logout", { method: "POST" });
-
-      if (!respuesta.ok) {
-        throw new Error("No se pudo cerrar la sesión. Inténtalo de nuevo.");
-      }
-
-      window.location.replace("/login");
-    } catch (error) {
-      setErrorSesion(error.message || "No se pudo cerrar la sesión.");
-      setCerrandoSesion(false);
-    }
   }
 
   async function cargarUsuarios() {
@@ -46,7 +25,6 @@ export default function Navbar() {
       const respuesta = await fetch("/api/auth/usuario");
 
       const datos = await respuesta.json();
-      console.log(datos);
 
       if (!respuesta.ok) {
         throw new Error(datos.error ?? "No se pudieron cargar los cajeros");
@@ -101,25 +79,9 @@ export default function Navbar() {
                 aria-hidden="true"
               />
             </button>
-            <button
-              type="button"
-              className={estilos.botonTema}
-              data-accion="cerrar-sesion"
-              onClick={cerrarSesion}
-              aria-label={cerrandoSesion ? "Cerrando sesión" : "Cerrar sesión"}
-              title="Cerrar sesión"
-              disabled={cerrandoSesion}
-            >
-              <i className="fi fi-rr-sign-out-alt" aria-hidden="true" />
-            </button>
           </div>
         </div>
       </nav>
-      {errorSesion && (
-        <p className={estilos.errorSesion} role="alert">
-          {errorSesion}
-        </p>
-      )}
     </header>
   );
 }
