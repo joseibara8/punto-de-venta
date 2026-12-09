@@ -22,6 +22,7 @@ export async function POST(request) {
         { status: 400 },
       );
     }
+    
 
     const resultado = await pool.query(
       `SELECT * FROM usuarios 
