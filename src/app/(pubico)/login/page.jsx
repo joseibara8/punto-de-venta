@@ -26,7 +26,7 @@ export default function Login() {
     const data = await res.json();
 
   if (!res.ok) {
-    setMensaje(data.mensaje);
+    setMensaje(data.error);
     return;
   }
   console.log(data);
@@ -55,6 +55,8 @@ export default function Login() {
             onChange={(e) => setNombre(e.target.value)}
             required
           />
+          <span className={estilos.error}>{mensaje === "*Nombre vacio*" ? mensaje : ""}</span>
+          <span className={estilos.error}>{mensaje === "*Este nombre no esta registrado*" ? mensaje : ""}</span>
 
           <label htmlFor="login-contrasena">Contraseña</label>
           <input
@@ -66,7 +68,8 @@ export default function Login() {
             onChange={(e) => setContraseña(e.target.value)}
             required
           />
-
+          <span className={estilos.error}>{mensaje === "*Contraseña vacia*" ? mensaje : ""}</span>
+          <span className={estilos.error}>{mensaje === "*Contraseña incorrecta*" ? mensaje : ""}</span>
           <button onClick={login}>Iniciar sesión</button>
         </form>
 

@@ -119,7 +119,6 @@ export default function Page() {
         />
       </div>
 
-      <span>{cajero}</span>
     </div>
   );
 }

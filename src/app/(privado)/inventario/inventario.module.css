@@ -114,11 +114,16 @@
     transform 0.2s ease;
 }
 
-.barra_busqueda:hover,
-.barra_busqueda:focus-within {
+.barra_busqueda:hover {
   border-color: var(--color-acento);
   box-shadow: var(--sombra-hover);
   transform: translateY(-1px);
+}
+
+.barra_busqueda:focus-within {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px var(--color-acento1);
+  transform: none;
 }
 
 .barra_busqueda input {
@@ -126,6 +131,11 @@
   background-color: transparent;
   width: 95%;
   outline: none;
+}
+
+.barra_busqueda input:focus {
+  border: none;
+  box-shadow: none;
 }
 
 .barra_busqueda i {

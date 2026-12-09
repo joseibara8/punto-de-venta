@@ -49,11 +49,12 @@
 .formulario {
   display: flex;
   flex-direction: column;
-  margin-top: 30px;
+  margin-top: 10px;
 }
 
 .formulario label {
   margin-bottom: 8px;
+  margin-top: 20px;
   color: var(--color-texto-pagina);
   font-size: 14px;
   font-weight: 700;
@@ -62,7 +63,7 @@
 .formulario input {
   width: 100%;
   min-height: 46px;
-  margin-bottom: 20px;
+  margin-bottom: 0px;
   padding: 0 14px;
   border: 1px solid var(--borde-barra-navegacion);
   border-radius: 10px;
@@ -70,6 +71,14 @@
   color: var(--color-texto-pagina);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.error{
+  text-align: start;
+  width: 100%;
+  color: red;
+  font-size: 16px;
+  margin-top: 5px;
 }
 
 .formulario input::placeholder {
@@ -83,6 +92,7 @@
 
 .formulario button {
   min-height: 46px;
+  margin-top: 20px;
   border: 0;
   border-radius: 10px;
   background: var(--color-acento);
