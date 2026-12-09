@@ -6,6 +6,7 @@ export async function POST(request) {
 
   try {
     const {carrito,cajero} = await request.json();
+    
 
     if (!Array.isArray(carrito) || carrito.length === 0) {
       return NextResponse.json(
