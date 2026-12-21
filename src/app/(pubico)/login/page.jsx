@@ -9,9 +9,11 @@ export default function Login() {
     const [contraseña,setContraseña] = useState("");
     const [mensaje,setMensaje] = useState("");
     const router = useRouter();
+    const [cargando , setCargando] = useState(false)
   
   async function login(e) {
     e.preventDefault();
+    setCargando(true)
     const res = await fetch("/api/auth/login", {
       method: "POST",
       headers: {
@@ -26,10 +28,11 @@ export default function Login() {
     const data = await res.json();
 
   if (!res.ok) {
+      setCargando(false)
     setMensaje(data.error);
     return;
   }
-  console.log(data);
+  setCargando(false)
       router.push("/");
     
  
@@ -76,6 +79,7 @@ export default function Login() {
         <p className={estilos.pie}>
           ¿No tienes cuenta? <Link href="/register">Regístrate</Link>
         </p>
+        <p className={estilos.cargando}>{cargando ? "Cargando...":""}</p>
       </section>
     </div>
   );

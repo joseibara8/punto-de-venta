@@ -72,7 +72,12 @@
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
+.cargando{
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 10px;
+}
 .formulario input::placeholder {
   color: var(--color-texto-secundario);
 }

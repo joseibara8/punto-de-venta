@@ -57,21 +57,21 @@ export default function Page() {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ carrito, cajero }),
-
+      
     });
-
+    
     const data = await res.json();
-
+    
     if (!res.ok) {
       setError_cantidad(data.error ?? "No se pudo completar la venta");
       return;
     }
-
-    await cargarProductos();
-    await actualizarDatos();
-
     setCarrito([]);
     setError_cantidad("");
+    
+    await cargarProductos();
+    await actualizarDatos();
+    
   }
 
   function cambiarCantidad(productoId, cambio, productoCantidad) {

@@ -8,11 +8,12 @@ export default function Register() {
   const [nombre, setNombre] = useState("");
   const [contraseña, setContraseña] = useState("");
   const [mensaje, setMensaje] = useState("");
+  const [cargando,setCargando] = useState(false)
     const router = useRouter();
 
   async function registrar(e) {
   e.preventDefault();
-
+    setCargando(true)
   const res = await fetch("/api/auth/register", {
     method: "POST",
     headers: {
@@ -27,13 +28,15 @@ export default function Register() {
   const data = await res.json();
 
   if (!res.ok) {
+      setCargando(false)
     setMensaje(data.mensaje);
     return;
   }
-  console.log(data);
+  setCargando(false)
   
 
   router.push("/login");
+
 }
 
   return (
@@ -80,6 +83,7 @@ export default function Register() {
         <p className={estilos.pie}>
           ¿Ya tienes cuenta? <Link href="/login">Inicia sesión</Link>
         </p>
+        <p className={estilos.cargando}>{cargando ? "Cargando...":""}</p>
         <div>
 
 
